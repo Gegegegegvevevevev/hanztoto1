@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Taruhan - Admin Panel</title>
+    <style>
+        /* CSS Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #0d1117;
+            color: #c9d1d9;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1f6feb 0%, #0d419d 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            background-color: #161b22;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .tab-button {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            background: none;
+            border: none;
+            color: #8b949e;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .tab-button:hover {
+            background-color: #1f6feb33;
+        }
+        
+        .tab-button.active {
+            background-color: #1f6feb;
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+            background-color: #161b22;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .game-card {
+            background-color: #21262d;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #30363d;
+        }
+        
+        .game-card h3 {
+            color: #58a6ff;
+            margin-bottom: 15px;
+        }
+        
+        .bet-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .bet-input {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px;
+            background-color: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 5px;
+            color: white;
+        }
+        
+        .bet-button {
+            padding: 12px 25px;
+            background-color: #238636;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .bet-button:hover {
+            background-color: #2ea043;
+        }
+        
+        .admin-panel {
+            background-color: #21262d;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 20px;
+            border: 1px solid #30363d;
+        }
+        
+        .admin-section {
+            margin-bottom: 30px;
+        }
+        
+        .admin-section h3 {
+            color: #f78166;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #30363d;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #c9d1d9;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            background-color: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 5px;
+            color: white;
+        }
+        
+        .btn-admin {
+            padding: 12px 25px;
+            background-color: #da3633;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            margin-right: 10px;
+        }
+        
+        .btn-admin:hover {
+            background-color: #f85149;
+        }
+        
+        .btn-admin.primary {
+            background-color: #1f6feb;
+        }
+        
+        .btn-admin.primary:hover {
+            background-color: #2c82ff;
+        }
+        
+        .game-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .stat-card {
+            background-color: #21262d;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #30363d;
+        }
+        
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #58a6ff;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #8b949e;
+            font-size: 14px;
+        }
+        
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .history-table th, .history-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #30363d;
+        }
+        
+        .history-table th {
+            background-color: #0d1117;
+            color: #8b949e;
+            font-weight: 600;
+        }
+        
+        .history-table tr:hover {
+            background-color: #1f6feb11;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .balance {
+            font-size: 18px;
+            font-weight: bold;
+            color: #3fb950;
+        }
+        
+        .logout-btn {
+            padding: 8px 15px;
+            background-color: #21262d;
+            color: #f85149;
+            border: 1px solid #f85149;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .message {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .message.success {
+            background-color: #23863633;
+            border: 1px solid #238636;
+            color: #7ee787;
+            display: block;
+        }
+        
+        .message.error {
+            background-color: #da363333;
+            border: 1px solid #da3633;
+            color: #f85149;
+            display: block;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #30363d;
+            color: #8b949e;
+            font-size: 14px;
+        }
+        
+        .login-container {
+            max-width: 400px;
+            margin: 100px auto;
+            padding: 40px;
+            background-color: #161b22;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .login-container h2 {
+            margin-bottom: 30px;
+            color: #58a6ff;
+        }
+        
+        .login-input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            background-color: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 5px;
+            color: white;
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #1f6feb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-tabs {
+                flex-direction: column;
+            }
+            
+            .bet-form {
+                flex-direction: column;
+            }
+            
+            .user-info {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+                margin-top: 15px;
+            }
+            
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div id="loginScreen" class="login-container">
+            <h2>Login Game Taruhan</h2>
+            <input type="text" id="username" class="login-input" placeholder="Username" value="player1">
+            <input type="password" id="password" class="login-input" placeholder="Password" value="player123">
+            <button class="login-btn" onclick="login()">Masuk sebagai Pemain</button>
+            <div style="margin-top: 20px; color: #8b949e;">
+                <p>Login Admin:</p>
+                <p>Username: <strong>admin</strong></p>
+                <p>Password: <strong>admin123</strong></p>
+            </div>
+        </div>
+        
+        <div id="gameScreen" style="display: none;">
+            <div class="container">
+                <header>
+                    <div class="logo">🎮 GAME TARUHAN ONLINE</div>
+                    <div class="user-info">
+                        <div class="balance">Saldo: <span id="userBalance">1.000.000</span></div>
+                        <div style="color: #8b949e;">User: <span id="currentUser"></span></div>
+                        <button class="logout-btn" onclick="logout()">Keluar</button>
+                    </div>
+                </header>
+                
+                <div class="nav-tabs">
+                    <button class="tab-button active" data-tab="games">Permainan</button>
+                    <button class="tab-button" data-tab="history">Riwayat Taruhan</button>
+                    <button class="tab-button" data-tab="admin" id="adminTab" style="display: none;">Admin Panel</button>
+                </div>
+                
+                <div id="message" class="message"></div>
+                
+                <!-- Tab Permainan -->
+                <div id="games" class="tab-content active">
+                    <h2>Pilih Permainan</h2>
+                    
+                    <div class="game-card">
+                        <h3>⚽ Taruhan Bola - Liga Champions</h3>
+                        <p>Manchester City vs Real Madrid - Taruhan pada pemenang pertandingan</p>
+                        <div class="bet-form">
+                            <select id="footballBet" class="bet-input">
+                                <option value="">Pilih tim</option>
+                                <option value="manchester-city">Manchester City (Odds: <span id="oddsCity">1.85</span>)</option>
+                                <option value="real-madrid">Real Madrid (Odds: <span id="oddsMadrid">2.10</span>)</option>
+                                <option value="draw">Seri (Odds: <span id="oddsDraw">3.50</span>)</option>
+                            </select>
+                            <input type="number" id="footballAmount" class="bet-input" placeholder="Jumlah taruhan" min="10000" step="10000">
+                            <button class="bet-button" onclick="placeBet('football')">Pasang Taruhan</button>
+                        </div>
+                    </div>
+                    
+                    <div class="game-card">
+                        <h3>🎰 Slot Machine</h3>
+                        <p>Putar slot dan menangkan hingga 10x lipat taruhan Anda</p>
+                        <div class="bet-form">
+                            <input type="number" id="slotAmount" class="bet-input" placeholder="Jumlah taruhan" min="5000" step="5000">
+                            <button class="bet-button" onclick="playSlot()">Putar Slot</button>
+                        </div>
+                        <div id="slotResult" style="margin-top: 15px; font-size: 18px;"></div>
+                    </div>
+                    
+                    <div class="game-card">
+                        <h3>🎯 Tebak Angka</h3>
+                        <p>Tebak angka antara 1-10, menang 5x lipat jika benar</p>
+                        <div class="bet-form">
+                            <input type="number" id="guessNumber" class="bet-input" placeholder="Angka (1-10)" min="1" max="10">
+                            <input type="number" id="guessAmount" class="bet-input" placeholder="Jumlah taruhan" min="10000" step="10000">
+                            <button class="bet-button" onclick="playGuess()">Tebak Angka</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tab Riwayat Taruhan -->
+                <div id="history" class="tab-content">
+                    <h2>Riwayat Taruhan</h2>
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Permainan</th>
+                                <th>Taruhan</th>
+                                <th>Jumlah</th>
+                                <th>Hasil</th>
+                                <th>Kemenangan</th>
+                            </tr>
+                        </thead>
+                        <tbody id="betHistory">
+                            <!-- Data riwayat akan diisi oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Tab Admin Panel -->
+                <div id="admin" class="tab-content">
+                    <h2>Admin Panel</h2>
+                    <p>Hanya admin yang dapat mengakses panel ini untuk mengatur sistem.</p>
+                    
+                    <div class="admin-panel">
+                        <div class="admin-section">
+                            <h3>Pengaturan Odds</h3>
+                            <div class="form-group">
+                                <label for="footballOdds1">Manchester City Odds</label>
+                                <input type="number" id="footballOdds1" class="form-control" step="0.01" min="1" value="1.85">
+                            </div>
+                            <div class="form-group">
+                                <label for="footballOdds2">Real Madrid Odds</label>
+                                <input type="number" id="footballOdds2" class="form-control" step="0.01" min="1" value="2.10">
+                            </div>
+                            <div class="form-group">
+                                <label for="footballOddsDraw">Odds Seri</label>
+                                <input type="number" id="footballOddsDraw" class="form-control" step="0.01" min="1" value="3.50">
+                            </div>
+                            <button class="btn-admin primary" onclick="updateOdds()">Perbarui Odds</button>
+                        </div>
+                        
+                        <div class="admin-section">
+                            <h3>Pengaturan Sistem</h3>
+                            <div class="form-group">
+                                <label for="minBet">Taruhan Minimum</label>
+                                <input type="number" id="minBet" class="form-control" min="1000" value="10000">
+                            </div>
+                            <div class="form-group">
+                                <label for="maxBet">Taruhan Maksimum</label>
+                                <input type="number" id="maxBet" class="form-control" min="10000" value="1000000">
+                            </div>
+                            <div class="form-group">
+                                <label for="adminPassword">Ganti Password Admin</label>
+                                <input type="password" id="adminPassword" class="form-control" placeholder="Password baru">
+                            </div>
+                            <button class="btn-admin primary" onclick="updateSystemSettings()">Simpan Pengaturan</button>
+                        </div>
+                        
+                        <div class="admin-section">
+                            <h3>Statistik Sistem</h3>
+                            <div class="game-stats">
+                                <div class="stat-card">
+                                    <div class="stat-value" id="totalBets">0</div>
+                                    <div class="stat-label">Total Taruhan</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-value" id="totalWins">0</div>
+                                    <div class="stat-label">Total Kemenangan</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-value" id="totalPayout">0</div>
+                                    <div class="stat-label">Total Payout</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-value" id="systemProfit">0</div>
+                                    <div class="stat-label">Profit Sistem</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="admin-section">
+                            <h3>Kelola Pengguna</h3>
+                            <div class="form-group">
+                                <label for="resetUser">Reset Data Pengguna</label>
+                                <select id="resetUser" class="form-control">
+                                    <option value="all">Semua Pengguna</option>
+                                    <option value="current">Pengguna Saat Ini</option>
+                                </select>
+                            </div>
+                            <button class="btn-admin" onclick="resetUserData()">Reset Data</button>
+                            <button class="btn-admin" onclick="viewAllBets()">Lihat Semua Taruhan</button>
+                            <button class="btn-admin" onclick="addBonus()">Tambahkan Bonus 100K</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <footer>
+                    <p>© 2023 Game Taruhan Online. Hanya untuk tujuan demonstrasi. Perjudian dapat menyebabkan ketagihan.</p>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data awal aplikasi
+        let currentUser = null;
+        let isAdmin = false;
+        let userBalance = 1000000;
+        let betHistory = [];
+        let adminPassword = "admin123";
+        let gameStats = {
+            totalBets: 0,
+            totalWins: 0,
+            totalPayout: 0,
+            systemProfit: 0
+        };
+        
+        // Odds permainan
+        let gameOdds = {
+            football: {
+                "manchester-city": 1.85,
+                "real-madrid": 2.10,
+                "draw": 3.50
+            }
+        };
+        
+        // Pengaturan sistem
+        let systemSettings = {
+            minBet: 10000,
+            maxBet: 1000000
+        };
+        
+        // Inisialisasi halaman
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load data dari localStorage jika ada
+            loadDataFromStorage();
+            
+            // Update tampilan odds
+            updateOddsDisplay();
+        });
+        
+        // Fungsi login
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (!username || !password) {
+                showMessage('Harap isi username dan password!', 'error');
+                return;
+            }
+            
+            // Cek login admin
+            if (username === 'admin' && password === adminPassword) {
+                currentUser = 'admin';
+                isAdmin = true;
+                userBalance = 5000000; // Saldo admin lebih besar
+                showMessage('Login sebagai admin berhasil!', 'success');
+            } else {
+                // Login pemain biasa
+                currentUser = username;
+                isAdmin = false;
+                showMessage(`Login berhasil! Selamat datang ${username}`, 'success');
+            }
+            
+            // Tampilkan game screen
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('gameScreen').style.display = 'block';
+            
+            // Update UI berdasarkan role
+            document.getElementById('currentUser').textContent = currentUser;
+            if (isAdmin) {
+                document.getElementById('adminTab').style.display = 'flex';
+            }
+            
+            updateBalanceDisplay();
+            loadBetHistory();
+            updateAdminStats();
+            
+            // Setup tab navigation
+            setupTabs();
+        }
+        
+        // Setup tab navigation
+        function setupTabs() {
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Hapus kelas active dari semua tab dan konten
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    
+                    // Tambah kelas active ke tab yang diklik
+                    button.classList.add('active');
+                    const tabId = button.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+        }
+        
+        // Fungsi untuk taruhan bola
+        function placeBet(gameType) {
+            let betSelection, betAmount;
+            
+            if (gameType === 'football') {
+                betSelection = document.getElementById('footballBet').value;
+                betAmount = parseInt(document.getElementById('footballAmount').value);
+                
+                if (!betSelection) {
+                    showMessage('Pilih tim terlebih dahulu!', 'error');
+                    return;
+                }
+            }
+            
+            if (!betAmount || betAmount < systemSettings.minBet) {
+                showMessage(`Minimal taruhan adalah ${formatCurrency(systemSettings.minBet)}`, 'error');
+                return;
+            }
+            
+            if (betAmount > systemSettings.maxBet) {
+                showMessage(`Maksimal taruhan adalah ${formatCurrency(systemSettings.maxBet)}`, 'error');
+                return;
+            }
+            
+            if (betAmount > userBalance) {
+                showMessage('Saldo tidak mencukupi!', 'error');
+                return;
+            }
+            
+            // Proses taruhan
+            userBalance -= betAmount;
+            updateBalanceDisplay();
+            
+            // Simulasi hasil taruhan
+            let result, winAmount = 0;
+            const randomOutcome = Math.random();
+            
+            if (gameType === 'football') {
+                // 40% kemungkinan menang, 30% kalah, 30% seri (untuk simulasi)
+                if (randomOutcome < 0.4) {
+                    result = "Menang";
+                    winAmount = Math.floor(betAmount * gameOdds.football[betSelection]);
+                    userBalance += winAmount;
+                    updateBalanceDisplay();
+                    gameStats.totalWins++;
+                    gameStats.totalPayout += winAmount;
+                } else if (randomOutcome < 0.7) {
+                    result = "Kalah";
+                    winAmount = 0;
+                } else {
+                    result = "Seri";
+                    // Kembalikan taruhan jika seri
+                    userBalance += betAmount;
+                    updateBalanceDisplay();
+                    winAmount = betAmount;
+                }
+                
+                // Simpan riwayat taruhan
+                const betRecord = {
+                    id: Date.now(),
+                    date: new Date().toLocaleString('id-ID'),
+                    user: currentUser,
+                    game: 'Taruhan Bola',
+                    bet: getFootballTeamName(betSelection),
+                    amount: betAmount,
+                    result: result,
+                    win: winAmount
+                };
+                
+                betHistory.unshift(betRecord);
+                gameStats.totalBets++;
+                gameStats.systemProfit += (betAmount - (result === "Seri" ? betAmount : 0));
+                
+                showMessage(`Taruhan dipasang! Hasil: ${result}. ${result === "Menang" ? `Anda memenangkan ${formatCurrency(winAmount)}!` : ''}`, result === "Menang" ? "success" : "error");
+            }
+            
+            // Update tampilan dan simpan data
+            updateBalanceDisplay();
+            loadBetHistory();
+            updateAdminStats();
+            saveDataToStorage();
+            
+            // Reset form
+            if (gameType === 'football') {
+                document.getElementById('footballBet').value = '';
+                document.getElementById('footballAmount').value = '';
+            }
+        }
+        
+        // Fungsi untuk bermain slot
+        function playSlot() {
+            const betAmount = parseInt(document.getElementById('slotAmount').value);
+            
+            if (!betAmount || betAmount < 5000) {
+                showMessage('Minimal taruhan slot adalah 5.000', 'error');
+                return;
+            }
+            
+            if (betAmount > userBalance) {
+                showMessage('Saldo tidak mencukupi!', 'error');
+                return;
+            }
+            
+            userBalance -= betAmount;
+            updateBalanceDisplay();
+            
+            // Hasil slot acak
+            const symbols = ['🍒', '🍋', '🍊', '⭐', '🔔', '7️⃣'];
+            const reel1 = symbols[Math.floor(Math.random() * symbols.length)];
+            const reel2 = symbols[Math.floor(Math.random() * symbols.length)];
+            const reel3 = symbols[Math.floor(Math.random() * symbols.length)];
+            
+            const slotResult = `${reel1} ${reel2} ${reel3}`;
+            document.getElementById('slotResult').textContent = `Hasil: ${slotResult}`;
+            
+            // Hitung kemenangan
+            let winMultiplier = 0;
+            if (reel1 === reel2 && reel2 === reel3) {
+                // Jackpot - semua simbol sama
+                if (reel1 === '7️⃣') {
+                    winMultiplier = 10; // Jackpot 7
+                } else {
+                    winMultiplier = 5; // Tiga simbol sama
+                }
+            } else if (reel1 === reel2 || reel2 === reel3 || reel1 === reel3) {
+                // Dua simbol sama
+                winMultiplier = 2;
+            }
+            
+            const winAmount = winMultiplier * betAmount;
+            let result = "Kalah";
+            
+            if (winMultiplier > 0) {
+                result = "Menang";
+                userBalance += winAmount;
+                gameStats.totalWins++;
+                gameStats.totalPayout += winAmount;
+                showMessage(`Selamat! Anda memenangkan ${formatCurrency(winAmount)}!`, 'success');
+            } else {
+                showMessage('Maaf, coba lagi!', 'error');
+            }
+            
+            // Simpan riwayat
+            const betRecord = {
+                id: Date.now(),
+                date: new Date().toLocaleString('id-ID'),
+                user: currentUser,
+                game: 'Slot Machine',
+                bet: slotResult,
+                amount: betAmount,
+                result: result,
+                win: winAmount
+            };
+            
+            betHistory.unshift(betRecord);
+            gameStats.totalBets++;
+            gameStats.systemProfit += betAmount;
+            
+            // Update tampilan dan simpan data
+            updateBalanceDisplay();
+            loadBetHistory();
+            updateAdminStats();
+            saveDataToStorage();
+            
+            // Reset input
+            document.getElementById('slotAmount').value = '';
+        }
+        
+        // Fungsi untuk tebak angka
+        function playGuess() {
+            const guess = parseInt(document.getElementById('guessNumber').value);
+            const betAmount = parseInt(document.getElementById('guessAmount').value);
+            
+            if (!guess || guess < 1 || guess > 10) {
+                showMessage('Masukkan angka antara 1-10!', 'error');
+                return;
+            }
+            
+            if (!betAmount || betAmount < systemSettings.minBet) {
+                showMessage(`Minimal taruhan adalah ${formatCurrency(systemSettings.minBet)}`, 'error');
+                return;
+            }
+            
+            if (betAmount > userBalance) {
+                showMessage('Saldo tidak mencukupi!', 'error');
+                return;
+            }
+            
+            userBalance -= betAmount;
+            updateBalanceDisplay();
+            
+            // Hasil acak
+            const randomNumber = Math.floor(Math.random() * 10) + 1;
+            let result = "Kalah";
+            let winAmount = 0;
+            
+            if (guess === randomNumber) {
+                result = "Menang";
+                winAmount = betAmount * 5;
+                userBalance += winAmount;
+                gameStats.totalWins++;
+                gameStats.totalPayout += winAmount;
+                showMessage(`Selamat! Angka yang benar adalah ${randomNumber}. Anda memenangkan ${formatCurrency(winAmount)}!`, 'success');
+            } else {
+                showMessage(`Maaf, angka yang benar adalah ${randomNumber}. Coba lagi!`, 'error');
+            }
+            
+            // Simpan riwayat
+            const betRecord = {
+                id: Date.now(),
+                date: new Date().toLocaleString('id-ID'),
+                user: currentUser,
+                game: 'Tebak Angka',
+                bet: `Tebakan: ${guess}, Hasil: ${randomNumber}`,
+                amount: betAmount,
+                result: result,
+                win: winAmount
+            };
+            
+            betHistory.unshift(betRecord);
+            gameStats.totalBets++;
+            gameStats.systemProfit += betAmount;
+            
+            // Update tampilan dan simpan data
+            updateBalanceDisplay();
+            loadBetHistory();
+            updateAdminStats();
+            saveDataToStorage();
+            
+            // Reset input
+            document.getElementById('guessNumber').value = '';
+            document.getElementById('guessAmount').value = '';
+        }
+        
+        // Fungsi untuk mengupdate odds (admin)
+        function updateOdds() {
+            if (!isAdmin) {
+                showMessage('Hanya admin yang dapat mengakses fitur ini!', 'error');
+                return;
+            }
+            
+            const odds1 = parseFloat(document.getElementById('footballOdds1').value);
+            const odds2 = parseFloat(document.getElementById('footballOdds2').value);
+            const oddsDraw = parseFloat(document.getElementById('footballOddsDraw').value);
+            
+            gameOdds.football["manchester-city"] = odds1;
+            gameOdds.football["real-madrid"] = odds2;
+            gameOdds.football["draw"] = oddsDraw;
+            
+            updateOddsDisplay();
+            showMessage('Odds berhasil diperbarui!', 'success');
+            saveDataToStorage();
+        }
+        
+        // Update tampilan odds
+        function updateOddsDisplay() {
+            document.getElementById('oddsCity').textContent = gameOdds.football["manchester-city"];
+            document.getElementById('oddsMadrid').textContent = gameOdds.football["real-madrid"];
+            document.getElementById('oddsDraw').textContent = gameOdds.football["draw"];
+        }
+        
+        // Fungsi untuk update pengaturan sistem (admin)
+        function updateSystemSettings() {
+            if (!isAdmin) {
+                showMessage('Hanya admin yang dapat mengakses fitur ini!', 'error');
+                return;
+            }
+            
+            const minBet = parseInt(document.getElementById('minBet').value);
+            const maxBet = parseInt(document.getElementById('maxBet').value);
+            const newPassword = document.getElementById('adminPassword').value;
+            
+            if (minBet >= 1000 && maxBet >= minBet) {
+                systemSettings.minBet = minBet;
+                systemSettings.maxBet = maxBet;
+                
+                if (newPassword && newPassword.length >= 6) {
+                    adminPassword = newPassword;
+                    document.getElementById('adminPassword').value = '';
+                    showMessage('Password admin berhasil diubah!', 'success');
+                }
+                
+                showMessage('Pengaturan sistem berhasil diperbarui!', 'success');
+                saveDataToStorage();
+            } else {
+                showMessage('Taruhan minimum harus lebih kecil dari maksimum dan minimal 1.000', 'error');
+            }
+        }
+        
+        // Fungsi untuk reset data pengguna (admin)
+        function resetUserData() {
+            if (!isAdmin) {
+                showMessage('Hanya admin yang dapat mengakses fitur ini!', 'error');
+                return;
+            }
+            
+            const resetType = document.getElementById('resetUser').value;
+            
+            if (resetType === 'all') {
+                if (confirm('Apakah Anda yakin ingin mereset data semua pengguna? Tindakan ini tidak dapat dibatalkan.')) {
+                    // Reset semua data
+                    localStorage.removeItem('betHistoryData');
+                    localStorage.removeItem('gameStatsData');
+                    
+                    // Reset data di memori
+                    betHistory = [];
+                    gameStats = {
+                        totalBets: 0,
+                        totalWins: 0,
+                        totalPayout: 0,
+                        systemProfit: 0
+                    };
+                    
+                    showMessage('Data semua pengguna telah direset!', 'success');
+                    loadBetHistory();
+                    updateAdminStats();
+                }
+            } else {
+                // Reset data pengguna saat ini
+                userBalance = isAdmin ? 5000000 : 1000000;
+                betHistory = betHistory.filter(bet => bet.user !== currentUser);
+                showMessage('Data pengguna saat ini telah direset!', 'success');
+            }
+            
+            updateBalanceDisplay();
+            loadBetHistory();
+            saveDataToStorage();
+        }
+        
+        // Fungsi untuk melihat semua taruhan (admin)
+        function viewAllBets() {
+            if (!isAdmin) {
+                showMessage('Hanya admin yang dapat mengakses fitur ini!', 'error');
+                return;
+            }
+            
+            let allBetsInfo = `Total taruhan dalam sistem: ${betHistory.length}\n\n`;
+            allBetsInfo += '10 taruhan terakhir:\n\n';
+            
+            const recentBets = betHistory.slice(0, 10);
+            recentBets.forEach((bet, index) => {
+                allBetsInfo += `${index + 1}. ${bet.date} - ${bet.user} - ${bet.game} - ${formatCurrency(bet.amount)} - ${bet.result}\n`;
+            });
+            
+            alert(allBetsInfo);
+        }
+        
+        // Fungsi untuk menambahkan bonus
+        function addBonus() {
+            if (!isAdmin) {
+                showMessage('Hanya admin yang dapat mengakses fitur ini!', 'error');
+                return;
+            }
+            
+            userBalance += 100000;
+            updateBalanceDisplay();
+            showMessage('Bonus 100.000 telah ditambahkan ke saldo Anda!', 'success');
+            saveDataToStorage();
+        }
+        
+        // Fungsi helper untuk menampilkan pesan
+        function showMessage(text, type) {
+            const messageDiv = document.getElementById('message');
+            messageDiv.textContent = text;
+            messageDiv.className = `message ${type}`;
+            
+            // Sembunyikan pesan setelah 5 detik
+            setTimeout(() => {
+                messageDiv.className = 'message';
+            }, 5000);
+        }
+        
+        // Fungsi helper untuk format mata uang
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(amount);
+        }
+        
+        // Update tampilan saldo
+        function updateBalanceDisplay() {
+            document.getElementById('userBalance').textContent = formatCurrency(userBalance);
+        }
+        
+        // Load riwayat taruhan ke tabel
+        function loadBetHistory() {
+            const historyTable = document.getElementById('betHistory');
+            historyTable.innerHTML = '';
+            
+            // Filter riwayat berdasarkan user (kecuali admin)
+            const userBets = isAdmin ? betHistory : betHistory.filter(bet => bet.user === currentUser);
+            
+            if (userBets.length === 0) {
+                historyTable.innerHTML = '<tr><td colspan="6" style="text-align: center;">Belum ada riwayat taruhan</td></tr>';
+                return;
+            }
+            
+            // Tampilkan maksimal 20 riwayat terbaru
+            const recentBets = userBets.slice(0, 20);
+            
+            recentBets.forEach(bet => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${bet.date}</td>
+                    <td>${bet.game}</td>
+                    <td>${bet.bet}</td>
+                    <td>${formatCurrency(bet.amount)}</td>
+                    <td><span style="color: ${bet.result === 'Menang' ? '#3fb950' : '#f85149'}">${bet.result}</span></td>
+                    <td>${formatCurrency(bet.win)}</td>
+                `;
+                historyTable.appendChild(row);
+            });
+        }
+        
+        // Update statistik admin
+        function updateAdminStats() {
+            if (!isAdmin) return;
+            
+            document.getElementById('totalBets').textContent = gameStats.totalBets;
+            document.getElementById('totalWins').textContent = gameStats.totalWins;
+            document.getElementById('totalPayout').textContent = formatCurrency(gameStats.totalPayout);
+            document.getElementById('systemProfit').textContent = formatCurrency(gameStats.systemProfit);
+        }
+        
+        // Fungsi logout
+        function logout() {
+            if (confirm('Apakah Anda yakin ingin keluar?')) {
+                // Reset ke login screen
+                document.getElementById('gameScreen').style.display = 'none';
+                document.getElementById('loginScreen').style.display = 'block';
+                
+                // Reset form login
+                document.getElementById('username').value = '';
+                document.getElementById('password').value = '';
+                
+                currentUser = null;
+                isAdmin = false;
+            }
+        }
+        
+        // Helper untuk mendapatkan nama tim bola
+        function getFootballTeamName(teamId) {
+            const teams = {
+                "manchester-city": "Manchester City",
+                "real-madrid": "Real Madrid",
+                "draw": "Seri"
+            };
+            return teams[teamId] || teamId;
+        }
+        
+        // Simpan data ke localStorage
+        function saveDataToStorage() {
+            localStorage.setItem('userBalance', userBalance);
+            localStorage.setItem('betHistoryData', JSON.stringify(betHistory));
+            localStorage.setItem('gameStatsData', JSON.stringify(gameStats));
+            localStorage.setItem('gameOddsData', JSON.stringify(gameOdds));
+            localStorage.setItem('systemSettingsData', JSON.stringify(systemSettings));
+            localStorage.setItem('adminPassword', adminPassword);
+        }
+        
+        // Load data dari localStorage
+        function loadDataFromStorage() {
+            const savedBalance = localStorage.getItem('userBalance');
+            const savedHistory = localStorage.getItem('betHistoryData');
+            const savedStats = localStorage.getItem('gameStatsData');
+            const savedOdds = localStorage.getItem('gameOddsData');
+            const savedSettings = localStorage.getItem('systemSettingsData');
+            const savedPassword = localStorage.getItem('adminPassword');
+            
+            if (savedBalance) userBalance = parseInt(savedBalance);
+            if (savedHistory) betHistory = JSON.parse(savedHistory);
+            if (savedStats) gameStats = JSON.parse(savedStats);
+            if (savedOdds) gameOdds = JSON.parse(savedOdds);
+            if (savedSettings) systemSettings = JSON.parse(savedSettings);
+            if (savedPassword) adminPassword = savedPassword;
+        }
+    </script>
+</body>
+</html>
